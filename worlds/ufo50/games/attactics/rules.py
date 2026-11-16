@@ -83,11 +83,11 @@ def create_rules(world: "UFO50World", regions: dict[str, Region]) -> None:
     regions["Survival Early"].connect(regions["Survival Mid"], rule=lambda state: state.has_group("Attactics - Units", player, 7))
     regions["Survival Mid"].connect(regions["Survival Late"], rule=lambda state: state.has_group("Attactics - Units", player, 12))
 
-    set_rule(world.get_location("Attactics - Garden"), rule=lambda state: state.can_reach_location("Attactics - So It Goes", player))
+    set_rule(world.get_location("Attactics - Garden"), rule=lambda state: state.can_reach_location("Attactics - Campaign - So It Goes", player))
 
     set_rule(world.get_location("Attactics - Gold"),
-             rule=lambda state: state.can_reach_location("Attactics - The Final Battle", player))
+             rule=lambda state: state.can_reach_location("Attactics - Campaign - The Final Battle", player))
 
     if "Attactics" in world.options.cherry_allowed_games:
         set_rule(world.get_location("Attactics - Cherry"),
-                 rule=lambda state: state.can_reach_location("Attactics - Gold", player) and state.can_reach_location("Attactics - Lord Rank", player))
+                 rule=lambda state: state.can_reach_location("Attactics - Gold", player) and state.can_reach_location("Attactics - Ranked - Lord", player))
