@@ -20,25 +20,6 @@ regions: list[str] = [
     "Ranked Mode", # the ranked mode
     "Survival Mode", # the survival mode
 
-    # Campaign Mode Regions
-    # Each of these regions features a unqiue set of units: 
-    "Levels 1, 21", # Grunt only
-    "Levels 2, 3", # Archer + Grunt
-    "Levels 4", # Shield + Grunt
-    "Levels 5, 6", # Cavalry + Archer + Grunt
-    "Levels 7, 8", # Shield + Cavalry + Archer + Grunt
-    "Levels 9", # Spear + Shield + Grunt
-    "Levels 10, 15", # Cavalry + Archer + Shield + Spear + Grunt
-    "Levels 11", # Assassin + Archer + Spear + Cavalry + Grunt
-    "Levels 12", # Spear + Cavalry
-    "Levels 13, 14", # All units except Sapper + Hero
-    "Levels 16", # Sapper + Shield + Spear + Cavalry
-    "Levels 17", # Assassin + Cavalry + Sapper + Grunt
-    "Levels 18, 19, 23", # All units except Hero
-    "Levels 20", # Shield + Assassin + Archer + Hero
-    "Levels 22", # Sapper + Archer
-    "Levels 24", # All units including Hero
-
     # Ranked Mode Regions
     "Ranked Early", # Ranks 0 - 50
     "Ranked Mid", # Ranks 60 - 100

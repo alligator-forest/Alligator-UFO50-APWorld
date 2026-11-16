@@ -17,30 +17,30 @@ class LocationInfo(NamedTuple):
 location_table: dict[str, LocationInfo] = {
 
     # All Campaign Levels
-    "Campaign - First Encounter": LocationInfo(1, "Levels 1, 21"),
-    "Campaign - Arrow Defense": LocationInfo(2, "Levels 2, 3"),
-    "Campaign - Attrition": LocationInfo(3, "Levels 2, 3"),
-    "Campaign - Under Fire": LocationInfo(4, "Levels 4"),
-    "Campaign - Here They Come": LocationInfo(5, "Levels 5, 6"),
-    "Campaign - Escalation": LocationInfo(6, "Levels 5, 6"),
-    "Campaign - Protect Yourself": LocationInfo(7, "Levels 7, 8"),
-    "Campaign - What's the Point?": LocationInfo(8, "Levels 7, 8"),
-    "Campaign - Porcupine Style": LocationInfo(9, "Levels 9"),
-    "Campaign - So It Goes": LocationInfo(10, "Levels 10, 15"),
-    "Campaign - Knives Out": LocationInfo(11, "Levels 11"),
-    "Campaign - Poke and Dagger": LocationInfo(12, "Levels 12"),
-    "Campaign - Stem The Tide": LocationInfo(13, "Levels 13, 14"),
-    "Campaign - Ready Or Not": LocationInfo(14, "Levels 13, 14"),
-    "Campaign - Stand Back": LocationInfo(15, "Levels 10, 15"),
-    "Campaign - Blast Damage": LocationInfo(16, "Levels 16"),
-    "Campaign - Guerrilla Warfare": LocationInfo(17, "Levels 17"),
-    "Campaign - Rally The Troops": LocationInfo(18, "Levels 18, 19, 23"),
-    "Campaign - Traffic Jam": LocationInfo(19, "Levels 18, 19, 23"),
-    "Campaign - Acts of Heroism": LocationInfo(20, "Levels 20"),
-    "Campaign - Back To Basics": LocationInfo(21, "Levels 1, 21"),
-    "Campaign - Barreling Ahead": LocationInfo(22, "Levels 22"),
-    "Campaign - War Is Bad": LocationInfo(23, "Levels 18, 19, 23"),
-    "Campaign - The Final Battle": LocationInfo(24, "Levels 24"),
+    "Campaign - First Encounter": LocationInfo(1, "Campaign Mode"),
+    "Campaign - Arrow Defense": LocationInfo(2, "Campaign Mode"),
+    "Campaign - Attrition": LocationInfo(3, "Campaign Mode"),
+    "Campaign - Under Fire": LocationInfo(4, "Campaign Mode"),
+    "Campaign - Here They Come": LocationInfo(5, "Campaign Mode"),
+    "Campaign - Escalation": LocationInfo(6, "Campaign Mode"),
+    "Campaign - Protect Yourself": LocationInfo(7, "Campaign Mode"),
+    "Campaign - What's the Point?": LocationInfo(8, "Campaign Mode"),
+    "Campaign - Porcupine Style": LocationInfo(9, "Campaign Mode"),
+    "Campaign - So It Goes": LocationInfo(10, "Campaign Mode"),
+    "Campaign - Knives Out": LocationInfo(11, "Campaign Mode"),
+    "Campaign - Poke and Dagger": LocationInfo(12, "Campaign Mode"),
+    "Campaign - Stem The Tide": LocationInfo(13, "Campaign Mode"),
+    "Campaign - Ready Or Not": LocationInfo(14, "Campaign Mode"),
+    "Campaign - Stand Back": LocationInfo(15, "Campaign Mode"),
+    "Campaign - Blast Damage": LocationInfo(16, "Campaign Mode"),
+    "Campaign - Guerrilla Warfare": LocationInfo(17, "Campaign Mode"),
+    "Campaign - Rally The Troops": LocationInfo(18, "Campaign Mode"),
+    "Campaign - Traffic Jam": LocationInfo(19, "Campaign Mode"),
+    "Campaign - Acts of Heroism": LocationInfo(20, "Campaign Mode"),
+    "Campaign - Back To Basics": LocationInfo(21, "Campaign Mode"),
+    "Campaign - Barreling Ahead": LocationInfo(22, "Campaign Mode"),
+    "Campaign - War Is Bad": LocationInfo(23, "Campaign Mode"),
+    "Campaign - The Final Battle": LocationInfo(24, "Campaign Mode"),
 
     # All Ranked Mode Ranks
     "Ranked - First Class" : LocationInfo(31, "Ranked Early"),
@@ -72,9 +72,9 @@ location_table: dict[str, LocationInfo] = {
     "Survival - 150 Turns" : LocationInfo(55, "Survival Late"),
 
     # For the sake of simplicity we are assuming beating a level without having all the required units is 'out of logic' since it is harder than the vanilla game.
-    "Garden": LocationInfo(997, "Levels 10, 15"), # You can beat 12 levels with just Grunt, Archer, Shield, Spear, and Cavalry. This is the lowest amount of units you can beat 12 levels with assuming the rule above.
-    "Gold": LocationInfo(998, "Levels 24"), # If Level 24 is in-logic, then the rest must also be since Level 24 includes every unit in the game.
-    "Cherry": LocationInfo(999, "Levels 24")
+    "Garden": LocationInfo(997, "Campaign Mode"), # You can beat 12 levels with just Grunt, Archer, Shield, Spear, and Cavalry. This is the lowest amount of units you can beat 12 levels with assuming the rule above.
+    "Gold": LocationInfo(998, "Campaign Mode"), # If Level 24 is in-logic, then the rest must also be since Level 24 includes every unit in the game.
+    "Cherry": LocationInfo(999, "Campaign Mode")
 }
 
 

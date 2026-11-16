@@ -2,6 +2,7 @@ from typing import TYPE_CHECKING
 
 from BaseClasses import Region, CollectionState
 from worlds.generic.Rules import set_rule
+from ...constants import get_game_base_id
 
 if TYPE_CHECKING:
     from ... import UFO50World
@@ -31,11 +32,11 @@ def create_rules(world: "UFO50World", regions: dict[str, Region]) -> None:
         [archer, cavalry], 
         [archer, cavalry], 
         [archer, cavalry, shield],
-        [archer, cavalry, shield],
+        [archer, cavalry, spear],
         [shield, spear],
         [archer, cavalry, shield, spear],
         [archer, assassin, cavalry, spear],
-        [cavalry, spear],
+        [assassin, spear],
         [archer, assassin, cavalry, shield, spear],
         [archer, assassin, cavalry, shield, spear],
         [archer, cavalry, shield, spear],
@@ -50,35 +51,21 @@ def create_rules(world: "UFO50World", regions: dict[str, Region]) -> None:
         [archer, assassin, cavalry, hero, sapper, shield, spear],
         ]
 
-
-
     # Different screens
     regions["Menu"].connect(regions["Campaign Mode"])
     regions["Menu"].connect(regions["Ranked Mode"], rule=lambda state: state.has(ranked, player))
     regions["Menu"].connect(regions["Survival Mode"], rule=lambda state: state.has(survival, player))
 
     # Different levels of the Campaign Mode
-    regions["Campaign Mode"].connect(regions["Levels 1, 21"])
-    regions["Campaign Mode"].connect(regions["Levels 2, 3"], rule=lambda state: state.has_all(level_units[1], player))
-    regions["Campaign Mode"].connect(regions["Levels 4"], rule=lambda state: state.has_all(level_units[3], player))
-    regions["Campaign Mode"].connect(regions["Levels 5, 6"], rule=lambda state: state.has_all(level_units[4], player))
-    regions["Campaign Mode"].connect(regions["Levels 7, 8"], rule=lambda state: state.has_all(level_units[6], player))
-    regions["Campaign Mode"].connect(regions["Levels 9"], rule=lambda state: state.has_all(level_units[8], player))
-    regions["Campaign Mode"].connect(regions["Levels 10, 15"], rule=lambda state: state.has_all(level_units[9], player))
-    regions["Campaign Mode"].connect(regions["Levels 11"], rule=lambda state: state.has_all(level_units[10], player))
-    regions["Campaign Mode"].connect(regions["Levels 12"], rule=lambda state: state.has_all(level_units[11], player))
-    regions["Campaign Mode"].connect(regions["Levels 13, 14"], rule=lambda state: state.has_all(level_units[12], player))
-    regions["Campaign Mode"].connect(regions["Levels 16"], rule=lambda state: state.has_all(level_units[15], player))
-    regions["Campaign Mode"].connect(regions["Levels 17"], rule=lambda state: state.has_all(level_units[16], player))
-    regions["Campaign Mode"].connect(regions["Levels 18, 19, 23"], rule=lambda state: state.has_all(level_units[17], player))
-    regions["Campaign Mode"].connect(regions["Levels 20"], rule=lambda state: state.has_all(level_units[19], player))
-    regions["Campaign Mode"].connect(regions["Levels 22"], rule=lambda state: state.has_all(level_units[2], player))
-    regions["Campaign Mode"].connect(regions["Levels 24"], rule=lambda state: state.has_all(level_units[23], player))
+    for i in range(1,25):
+        set_rule(world.get_location(world.location_id_to_name[i + get_game_base_id("Attactics")]), rule = lambda state : state.has_all(level_units[i-1], player))
 
+    # Ranked Mode
     regions["Ranked Mode"].connect(regions["Ranked Early"], rule=lambda state: state.has_group("Attactics - Units", player, 4))
     regions["Ranked Early"].connect(regions["Ranked Mid"], rule=lambda state: state.has_group("Attactics - Units", player, 7))
     regions["Ranked Mid"].connect(regions["Ranked Late"], rule=lambda state: state.has_group("Attactics - Units", player, 12))
 
+    # Survival Mode
     regions["Survival Mode"].connect(regions["Survival Early"], rule=lambda state:  state.has_group("Attactics - Units", player, 4))
     regions["Survival Early"].connect(regions["Survival Mid"], rule=lambda state: state.has_group("Attactics - Units", player, 7))
     regions["Survival Mid"].connect(regions["Survival Late"], rule=lambda state: state.has_group("Attactics - Units", player, 12))
