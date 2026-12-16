@@ -39,6 +39,8 @@ regions: list[str] = [
 def create_regions_and_rules(world: "UFO50World") -> dict[str, Region]:
     attactics_regions: dict[str, Region] = {}
     for region_name in regions:
+        if world.options.attactics_survival_mode and "Survival" in region_name:
+            continue
         attactics_regions[region_name] = Region(f"Attactics - {region_name}", world.player, world.multiworld)
 
     create_locations(world, attactics_regions)

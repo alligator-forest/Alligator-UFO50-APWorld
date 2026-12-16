@@ -370,6 +370,12 @@ class GrimstoneDuplicateCharacters(Toggle):
     internal_name = "grimstone_duplicate_characters"
     display_name = "Grimstone - Duplicate Characters"
 
+class AttacticsSurvivalMode(Toggle):
+    """
+    Adds 6 Locations in Attactics' Survival Mode. Requires the 'Survival Mode Access' item
+    """
+    internal_name = "attactics_survival_mode"
+    display_name = "Attactics - Survival Mode"
 
 @dataclass
 class UFO50Options(PerGameCommonOptions):
@@ -411,6 +417,7 @@ class UFO50Options(PerGameCommonOptions):
     grimstone_random_characters: GrimstoneRandomCharacters
     grimstone_duplicate_characters: GrimstoneDuplicateCharacters
 
+    attactics_survival_mode: AttacticsSurvivalMode
 
 ufo50_option_groups = [
     OptionGroup("General Options", [
@@ -422,14 +429,20 @@ ufo50_option_groups = [
         GoalGameAmount,
         CherryAllowed,
     ]),
+    OptionGroup("Attactics Options",[
+        AttacticsSurvivalMode,
+    ]),
+    OptionGroup("Golfaria Options", [
+        GolfariaStartWithBrakes,
+        GolfariaDifficulty,
+        GolfariaHandicap,
+        GolfariaHardcoreStrokes,
+    ]),
     OptionGroup("Porgy Options", [
         PorgyFuelDifficulty,
         PorgyCheckOnTouch,
         PorgyRadar,
         PorgyLanternless,
-    ]),
-    OptionGroup("Night Manor Options", [
-        NMEarlyPin,
     ]),
     OptionGroup("Divers Options", [
         DiversXp,
@@ -441,12 +454,6 @@ ufo50_option_groups = [
         DiversStartWithFlippers,
         DiversPearl,
     ]),
-    OptionGroup("Golfaria Options", [
-        GolfariaStartWithBrakes,
-        GolfariaDifficulty,
-        GolfariaHandicap,
-        GolfariaHardcoreStrokes,
-    ]),
     OptionGroup("Grimstone Options", [
         GrimstoneXp,
         GrimstoneCash,
@@ -455,6 +462,9 @@ ufo50_option_groups = [
         GrimstoneShops,
         GrimstoneRandomCharacters,
         GrimstoneDuplicateCharacters,
+    ]),
+    OptionGroup("Night Manor Options", [
+        NMEarlyPin,
     ]),
 
 ]

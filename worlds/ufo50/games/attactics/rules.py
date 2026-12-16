@@ -24,11 +24,21 @@ def create_rules(world: "UFO50World", regions: dict[str, Region]) -> None:
 
     player = world.player
 
-    # Different screens
-    regions["Menu"].connect(regions["Campaign Mode"])
+    # Ranked Mode
     regions["Menu"].connect(regions["Ranked Mode"], rule=lambda state: state.has(ranked, player))
-    regions["Menu"].connect(regions["Survival Mode"], rule=lambda state: state.has(survival, player))
+    regions["Ranked Mode"].connect(regions["Ranked Early"], rule=lambda state: state.has_group("Attactics - Units", player, 4))
+    regions["Ranked Early"].connect(regions["Ranked Mid"], rule=lambda state: state.has_group("Attactics - Units", player, 7))
+    regions["Ranked Mid"].connect(regions["Ranked Late"], rule=lambda state: state.has_group("Attactics - Units", player, 12))
 
+    # Survival Mode
+    if world.options.attactics_survival_mode:
+        regions["Menu"].connect(regions["Survival Mode"], rule=lambda state: state.has(survival, player))
+        regions["Survival Mode"].connect(regions["Survival Early"], rule=lambda state: state.has_group("Attactics - Units", player, 4))
+        regions["Survival Early"].connect(regions["Survival Mid"], rule=lambda state: state.has_group("Attactics - Units", player, 7))
+        regions["Survival Mid"].connect(regions["Survival Late"], rule=lambda state: state.has_group("Attactics - Units", player, 12))
+
+    # Campaign Mode
+    regions["Menu"].connect(regions["Campaign Mode"])
     set_rule(world.get_location("Attactics - Campaign - Arrow Defense"), rule=lambda state: state.has(archer, player))
     set_rule(world.get_location("Attactics - Campaign - Attrition"), rule=lambda state: state.has(archer, player))
     set_rule(world.get_location("Attactics - Campaign - Under Fire"), rule=lambda state: state.has(shield, player))
@@ -52,21 +62,11 @@ def create_rules(world: "UFO50World", regions: dict[str, Region]) -> None:
     set_rule(world.get_location("Attactics - Campaign - War Is Bad"), rule=lambda state: state.has_all((archer, assassin, cavalry, sapper, shield, spear), player))
     set_rule(world.get_location("Attactics - Campaign - The Final Battle"), rule=lambda state: state.has_all((archer, assassin, cavalry, hero, sapper, shield, spear), player))
 
-    # Ranked Mode
-    regions["Ranked Mode"].connect(regions["Ranked Early"], rule=lambda state: state.has_group("Attactics - Units", player, 4))
-    regions["Ranked Early"].connect(regions["Ranked Mid"], rule=lambda state: state.has_group("Attactics - Units", player, 7))
-    regions["Ranked Mid"].connect(regions["Ranked Late"], rule=lambda state: state.has_group("Attactics - Units", player, 12))
 
-    # Survival Mode
-    regions["Survival Mode"].connect(regions["Survival Early"], rule=lambda state:  state.has_group("Attactics - Units", player, 4))
-    regions["Survival Early"].connect(regions["Survival Mid"], rule=lambda state: state.has_group("Attactics - Units", player, 7))
-    regions["Survival Mid"].connect(regions["Survival Late"], rule=lambda state: state.has_group("Attactics - Units", player, 12))
-
+    # Meta
     set_rule(world.get_location("Attactics - Garden"), rule=lambda state: state.can_reach_location("Attactics - Campaign - So It Goes", player))
-
     set_rule(world.get_location("Attactics - Gold"),
              rule=lambda state: state.can_reach_location("Attactics - Campaign - The Final Battle", player))
-
     if "Attactics" in world.options.cherry_allowed_games:
         set_rule(world.get_location("Attactics - Cherry"),
                  rule=lambda state: state.can_reach_location("Attactics - Campaign - The Final Battle", player) and state.can_reach_location("Attactics - Ranked - Lord", player))

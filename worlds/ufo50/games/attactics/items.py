@@ -89,6 +89,8 @@ def create_items(world: "UFO50World") -> list[Item]:
     items_to_create: dict[str, int] = {item_name: data.quantity for item_name, data in item_table.items()}
     attactics_items: list[Item] = []
     for item_name, quantity in items_to_create.items():
+        if not world.options.attactics_survival_mode and item_name == "Survival Mode Access":
+            continue
         for _ in range(quantity):
             attactics_items.append(create_item(item_name, world))
     return attactics_items

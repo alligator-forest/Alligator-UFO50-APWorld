@@ -103,6 +103,8 @@ def create_locations(world: "UFO50World", regions: dict[str, Region]) -> None:
                 add_rule(world.get_location("Completed All Games"), lambda state: state.has("Completed Attactics", world.player))
                 regions[loc_data.region_name].locations.append(loc)
                 break
+        if not world.options.attactics_survival_mode and "Survival" in loc_name:
+            continue
 
         loc = Location(world.player, f"Attactics - {loc_name}", get_game_base_id("Attactics") + loc_data.id_offset,
                        regions[loc_data.region_name])
